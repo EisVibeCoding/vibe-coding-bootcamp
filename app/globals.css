@@ -52,3 +52,119 @@ body {
   background: var(--color-accent);
   border-radius: 2px;
 }
+
+/* ══════════════ Karneval! Kölle Alaaf! ══════════════ */
+
+:root {
+  --koeln-rot: #E2001A;
+  --kamelle-gelb: #FFD200;
+  --jeck-gruen: #00A651;
+  --jeck-blau: #0072CE;
+}
+
+/* Motto in Fastelovends-Farben statt Grau/Rot */
+.karneval-hintergrund .shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--koeln-rot) 0%,
+    #FF8C00 15%,
+    #D9A400 30%,
+    var(--jeck-gruen) 45%,
+    var(--jeck-blau) 60%,
+    #C2187A 75%,
+    var(--koeln-rot) 100%
+  );
+  animation-duration: 4s;
+}
+
+/* Akzentlinien im Rot-Wiess der Roten Funken */
+.karneval-hintergrund .accent-bar {
+  width: 96px;
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--koeln-rot) 0 8px,
+    #FFFFFF 8px 16px
+  );
+  box-shadow: 0 0 0 1px var(--koeln-rot);
+}
+
+/* Liegengebliebenes Konfetti auf dem Boden */
+.karneval-hintergrund {
+  background-color: #FFFDF6;
+  background-image:
+    radial-gradient(circle, rgba(226, 0, 26, 0.16) 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 210, 0, 0.3) 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(0, 166, 81, 0.16) 2.5px, transparent 3px),
+    radial-gradient(circle, rgba(0, 114, 206, 0.16) 2.5px, transparent 3px);
+  background-size: 110px 110px, 130px 130px, 90px 90px, 150px 150px;
+  background-position: 0 0, 40px 60px, 70px 20px, 20px 90px;
+}
+
+.funken-streifen {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--koeln-rot) 0 14px,
+    #FFFFFF 14px 28px
+  );
+}
+
+.luftschlangen path {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.alaaf-titel {
+  color: var(--koeln-rot);
+  text-shadow:
+    3px 3px 0 var(--kamelle-gelb),
+    6px 6px 0 var(--jeck-blau);
+  animation: huepfen 1.1s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes huepfen {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* Schunkeln – links, rechts, links, rechts … */
+.schunkeln {
+  animation: schunkeln 2.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes schunkeln {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.alaaf-knopf {
+  background: linear-gradient(135deg, var(--koeln-rot), #FF5FA2);
+  box-shadow: 0 6px 0 #9E0012, 0 10px 24px rgba(226, 0, 26, 0.35);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.alaaf-knopf:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.alaaf-knopf:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #9E0012, 0 4px 12px rgba(226, 0, 26, 0.35);
+}
+
+.alaaf-knopf:focus-visible {
+  outline: 3px solid var(--jeck-blau);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schunkeln,
+  .alaaf-titel,
+  .shimmer-text {
+    animation: none;
+  }
+}
