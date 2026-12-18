@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vibe Coding Bootcamp",
+  title: "Kölle Alaaf! 🎉 Vibe Coding Bootcamp",
   description: "Deployment & Hosting: Vom Laptop zur Live-App",
 };
 
